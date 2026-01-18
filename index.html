@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getränke Abrechnung</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 10px;
+    background: #f4f4f4;
+}
+
+h1 {
+    text-align: center;
+    font-size: 1.4em;
+}
+
+.total {
+    background: #222;
+    color: #fff;
+    padding: 15px;
+    font-size: 1.8em;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.select-box {
+    margin-bottom: 15px;
+}
+
+select {
+    width: 100%;
+    font-size: 1.2em;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+button {
+    font-size: 1em;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+button:active {
+    background: #ddd;
+}
+
+.reset {
+    margin-top: 15px;
+    background: #c62828;
+    color: white;
+    font-size: 1.2em;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍻 Getränke Abrechnung</h1>
+
+<div class="total" id="total">0,00 €</div>
+
+<div class="select-box">
+    <label><strong>Stückzahl</strong></label>
+    <select id="menge">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="15">15</option>
+        <option value="20">20</option>
+    </select>
+</div>
+
+<div class="grid" id="buttons"></div>
+
+<button class="reset" onclick="resetTotal()">Neue Abrechnung</button>
+
+<script>
+let total = 0;
+
+const drinks = {
+    "Bacardi Cola / Orange": 4.0,
+    "Baumgartner Märzen": 4.0,
+    "Cola Rum": 3.5,
+    "Flügerl": 4.0,
+    "Flying Hirsch": 4.5,
+    "Jacky Bull": 4.5,
+    "Jacky Cola": 4.0,
+    "Skiwasser": 3.5,
+    "Bacardi Razz": 3.5,
+    "Vodka Bull": 4.5,
+    "Vodka Orange": 4.0,
+    "Berliner Luft": 3.0,
+    "Jägermeister": 3.0,
+    "Cola / Orange": 2.5,
+    "Mineral": 2.0,
+    "RedBull": 3.5,
+    "Pfand": 1.0
+};
+
+const container = document.getElementById("buttons");
+
+for (const [name, price] of Object.entries(drinks)) {
+    const btn = document.createElement("button");
+    btn.innerText = name + "\n" + price.toFixed(2) + " €";
+    btn.onclick = () => addDrink(price);
+    container.appendChild(btn);
+}
+
+function addDrink(price) {
+    const qty = parseInt(document.getElementById("menge").value);
+    total += price * qty;
+    updateTotal();
+}
+
+function updateTotal() {
+    document.getElementById("total").innerText =
+        total.toFixed(2).replace(".", ",") + " €";
+}
+
+function resetTotal() {
+    total = 0;
+    updateTotal();
+}
+</script>
+
+</body>
+</html>
